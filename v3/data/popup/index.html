@@ -2,51 +2,134 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <title>Popup Blocker (strict)</title>
   <link rel="stylesheet" type="text/css" href="index.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-  <p class="col2">
-    <label for="global" data-i18n="pp_enabled_g"></label>
-    <input type="checkbox" id="global">
-    <label for="page" data-i18n="pp_enabled_c"></label>
-    <input type="checkbox" id="page">
-    <label for="subs">
-      <span style="margin-left: 10px;">→</span>
-      <span data-i18n="pp_enabled_cf"></span>
-    </label>
-    <input type="checkbox" id="subs">
-  </p>
-  <hr>
-  <p class="col3">
-    <span data-i18n="pp_last_request"></span>
-    <span class="button" id="deny-last-request" data-i18n="pp_block"></span>
-    <span class="button" id="allow-last-request" data-i18n="pp_allow"></span>
-  </p>
-  <p class="col2">
-    <label for="issue" data-i18n="pp_silent"></label>
-    <input type="checkbox" id="issue">
-    <label for="immediate-action">
-      <a data-href="faq15" data-i18n="pp_ignore"></a>
-    </label>
-    <input type="checkbox" id="immediate-action">
-    <label for="block-page-redirection">
-      <a data-href="faq13" target="_blank" data-i18n="pp_redirect"></a>
-    </label>
-    <span class="pack" data-i18n="pp_redirect_info" data-i18nv="title">
-      <input type="checkbox" id="block-page-redirection">
-      <label for="block-page-redirection" data-i18n="pp_block_redirect"></label>
-      <input type="checkbox" id="block-automated-redirection">
-      <label for="block-automated-redirection" data-i18n="pp_block_automated"></label>
-    </span>
-  </p>
+  <header class="popup-header">
+    <div class="brand">
+      <img src="/data/icons/48.png" alt="" class="brand-icon" width="24" height="24">
+      <div class="brand-text">
+        <h1 class="brand-title">Popup Blocker</h1>
+        <span id="page-host" class="host-subtitle" hidden></span>
+      </div>
+    </div>
+    <span id="status-indicator" class="status-dot" data-state="active" aria-hidden="true"></span>
+  </header>
 
-  <div class="spc">
-    <span class="button" id="test-page" data-i18n="pp_test"></span>
-    <span class="button" id="homepage" data-i18n="pp_homepage"></span>
-    <span class="button" id="options" data-i18n="pp_options"></span>
-    <span class="button" id="use-shadow" data-i18n="pp_shadow"></span>
-  </div>
+  <main class="popup-main">
+    <section class="card">
+      <div class="setting-row">
+        <label class="row-label" for="global" data-i18n="pp_enabled_g"></label>
+        <input type="checkbox" class="toggle" id="global">
+      </div>
+      <div class="setting-row" id="page-row">
+        <label class="row-label" for="page" data-i18n="pp_enabled_c"></label>
+        <input type="checkbox" class="toggle" id="page">
+      </div>
+      <div class="setting-row sub-row" id="subs-row">
+        <label class="row-label" for="subs">
+          <svg class="sub-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <path d="M4 2.5v7h8m-2.5-2.5L12 9.5 9.5 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="pp_enabled_cf"></span>
+        </label>
+        <input type="checkbox" class="toggle toggle-sm" id="subs">
+      </div>
+    </section>
+
+    <section class="card action-card">
+      <span class="action-label" data-i18n="pp_last_request"></span>
+      <div class="action-buttons">
+        <button type="button" class="btn btn-danger" id="deny-last-request">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3.8 12.2L12.2 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span data-i18n="pp_block"></span>
+        </button>
+        <button type="button" class="btn btn-success" id="allow-last-request">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <path d="M3.2 8.5l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="pp_allow"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="setting-row">
+        <label class="row-label" for="issue" data-i18n="pp_silent"></label>
+        <input type="checkbox" class="toggle" id="issue">
+      </div>
+      <div class="setting-row">
+        <div class="label-with-help">
+          <label class="row-label" for="immediate-action" data-i18n="pp_ignore"></label>
+          <a class="help-link" data-href="faq15" target="_blank" rel="noopener" aria-label="FAQ" title="FAQ">
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M6.3 6.2a1.8 1.8 0 0 1 3.4.6c0 1.1-1.7 1.3-1.7 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="8" cy="11.6" r="0.8" fill="currentColor"/>
+            </svg>
+          </a>
+        </div>
+        <input type="checkbox" class="toggle" id="immediate-action">
+      </div>
+      <div class="setting-row redirect-row">
+        <div class="label-with-help">
+          <label class="row-label" for="block-page-redirection" data-i18n="pp_redirect"></label>
+          <a class="help-link" data-href="faq13" target="_blank" rel="noopener" aria-label="FAQ" title="FAQ">
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M6.3 6.2a1.8 1.8 0 0 1 3.4.6c0 1.1-1.7 1.3-1.7 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="8" cy="11.6" r="0.8" fill="currentColor"/>
+            </svg>
+          </a>
+        </div>
+        <div class="pack segmented-pills" data-i18n="pp_redirect_info" data-i18nv="title">
+          <label class="pill-toggle">
+            <input type="checkbox" id="block-page-redirection">
+            <span class="pill-label" data-i18n="pp_block_redirect"></span>
+          </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="block-automated-redirection">
+            <span class="pill-label" data-i18n="pp_block_automated"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="popup-footer">
+    <button type="button" class="footer-btn" id="test-page">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+        <path d="M6 2.5h4M7 2.5v3.6L3.6 11.9a1.1 1.1 0 0 0 1 1.6h6.8a1.1 1.1 0 0 0 1-1.6L9 6.1V2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span data-i18n="pp_test"></span>
+    </button>
+    <button type="button" class="footer-btn" id="homepage">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+        <path d="M2.5 7.5L8 2.8l5.5 4.7M4.2 6.4v6.6h2.6V9.6h2.4V13h2.6V6.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span data-i18n="pp_homepage"></span>
+    </button>
+    <button type="button" class="footer-btn" id="options">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+        <path d="M2.5 4.5h3m3 0h5M2.5 8h7m3 0h1M2.5 11.5h2m3 0h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="7" cy="4.5" r="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="11" cy="8" r="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="6" cy="11.5" r="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+      <span data-i18n="pp_options"></span>
+    </button>
+    <button type="button" class="footer-btn" id="use-shadow">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+        <path d="M8 2.3L2.5 5.2 8 8.1l5.5-2.9L8 2.3zM2.5 8.1L8 11l5.5-2.9M2.5 10.9L8 13.8l5.5-2.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span data-i18n="pp_shadow"></span>
+    </button>
+  </footer>
 
   <script type="text/javascript" src="/config.js"></script>
   <script type="text/javascript" src="tld.js"></script>

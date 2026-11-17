@@ -1,5 +1,8 @@
 /* global config, tldjs, URLPattern */
 
+// direction
+document.documentElement.dir = chrome.i18n.getMessage('@@bidi_dir') || 'ltr';
+
 // links
 for (const a of [...document.querySelectorAll('[data-href]')]) {
   if (a.hasAttribute('href') === false) {
@@ -17,6 +20,27 @@ for (const a of [...document.querySelectorAll('[data-href]')]) {
   }
 });
 
+const updateStatus = () => {
+  const indicator = document.getElementById('status-indicator');
+  const globalEl = document.getElementById('global');
+  const pageEl = document.getElementById('page');
+  if (!indicator) {
+    return;
+  }
+  if (!globalEl.checked) {
+    indicator.dataset.state = 'disabled';
+  }
+  else if (pageEl.disabled) {
+    indicator.dataset.state = 'restricted';
+  }
+  else if (pageEl.checked) {
+    indicator.dataset.state = 'active';
+  }
+  else {
+    indicator.dataset.state = 'bypassed';
+  }
+};
+
 // Global
 config.get(['enabled']).then(prefs => {
   document.getElementById('global').checked = prefs.enabled;
@@ -24,6 +48,7 @@ config.get(['enabled']).then(prefs => {
     document.getElementById('page').disabled =
     document.getElementById('subs').disabled = true;
   }
+  updateStatus();
 });
 document.getElementById('global').onchange = e => {
   config.set({
@@ -31,6 +56,7 @@ document.getElementById('global').onchange = e => {
   });
   document.getElementById('page').disabled =
   document.getElementById('subs').disabled = e.target.checked === false;
+  updateStatus();
 };
 
 const page = {};
@@ -83,6 +109,11 @@ chrome.tabs.query({
 
       page.hostname = hostname;
       page.href = href;
+      if (hostname) {
+        const hostEl = document.getElementById('page-host');
+        hostEl.textContent = hostname;
+        hostEl.hidden = false;
+      }
       if (enabled === true || enabled === false) {
         document.getElementById('page').checked = enabled;
       }
@@ -91,17 +122,20 @@ chrome.tabs.query({
         document.getElementById('page').checked =
           prefs['top-hosts'].some(h => match(h, page.href)) ? false : true;
       }
+      updateStatus();
     }).catch(() => {
       document.getElementById('page').disabled =
       document.getElementById('subs').disabled = true;
       // force disabled
       document.getElementById('page').classList.add('disabled');
       document.getElementById('subs').classList.add('disabled');
+      updateStatus();
     });
   }
 });
 
 document.getElementById('page').onchange = async e => {
+  updateStatus();
   const prefs = await config.get(['top-hosts']);
 
   const rms = new Set();
@@ -153,9 +187,20 @@ config.get(['block-page-redirection', 'block-automated-redirection']).then(prefs
   document.getElementById('block-page-redirection').checked = prefs['block-page-redirection'];
   document.getElementById('block-automated-redirection').checked = prefs['block-automated-redirection'];
 });
-document.getElementById('block-page-redirection').onchange = e => config.set({
-  'block-page-redirection': e.target.checked
-});
+document.getElementById('block-page-redirection').onchange = e => {
+  if (e.target.checked === false) {
+    document.getElementById('block-automated-redirection').checked = false;
+    config.set({
+      'block-page-redirection': false,
+      'block-automated-redirection': false
+    });
+  }
+  else {
+    config.set({
+      'block-page-redirection': true
+    });
+  }
+};
 document.getElementById('block-automated-redirection').onchange = e => {
   if (e.target.checked) {
     document.getElementById('block-page-redirection').checked = true;
@@ -209,3 +254,7 @@ chrome.tabs.query({
     }, () => window.close());
   }
 });
+
+setTimeout(() => {
+  requestAnimationFrame(() => document.body.classList.add('ready'));
+}, 50);
