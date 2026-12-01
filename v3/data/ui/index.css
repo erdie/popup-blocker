@@ -1,34 +1,139 @@
 :root {
-  --gap: 5px;
-  --fg: #000;
-  --bg: #fff19d;
-  --bd: #ebde8f;
-  --bda: #ebb28f;
-  --bt: #fffadd;
+  --fg-light: #111827;
+  --fg-dark: #f4f4f5;
+  --fg-muted-light: #4b5563;
+  --fg-muted-dark: #9ca3af;
+  --bg-light: #ffffff;
+  --bg-dark: #1e1f23;
+  --bd-light: #d1d5db;
+  --bd-dark: #3a3d46;
+  --bda-light: #0369a1;
+  --bda-dark: #38bdf8;
+  --bt-light: #e5e7eb;
+  --bt-dark: #383a42;
+  --bt-bg-light: #f3f4f6;
+  --bt-bg-dark: #2c2d33;
+  --bt-bd-light: rgba(17, 24, 39, 0.08);
+  --bt-bd-dark: rgba(255, 255, 255, 0.08);
+  --bt-primary-bg-light: #111827;
+  --bt-primary-bg-dark: #ffffff;
+  --bt-primary-fg-light: #ffffff;
+  --bt-primary-fg-dark: #111827;
+  --bt-primary-hover-light: #1f2937;
+  --bt-primary-hover-dark: #e4e4e7;
+  --badge-bg-light: #dc2626;
+  --badge-bg-dark: #dc2626;
+
+  --in-oklab: ;
+  --gap: 6px;
+  --fg: var(--fg-light);
+  --fg-muted: var(--fg-muted-light);
+  --bg: var(--bg-light);
+  --bd: var(--bd-light);
+  --bda: var(--bda-light);
+  --bt: var(--bt-light);
+  --bt-bg: var(--bt-bg-light);
+  --bt-bd: var(--bt-bd-light);
+  --bt-primary-bg: var(--bt-primary-bg-light);
+  --bt-primary-fg: var(--bt-primary-fg-light);
+  --bt-primary-hover: var(--bt-primary-hover-light);
+  --badge-bg: var(--badge-bg-light);
+  --border-gradient: conic-gradient(
+    from -45deg var(--in-oklab),
+    #b5c49a,
+    #7cc4ea,
+    #a598ea,
+    #e58fb4,
+    #f0a482,
+    #e5ca78,
+    #d2d77b,
+    #b5c49a
+  );
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-focus: 0 8px 24px rgba(15, 23, 42, 0.16);
+  --bt-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+
+  color-scheme: light dark;
 }
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: var(--fg-dark);
+    --fg-muted: var(--fg-muted-dark);
+    --bg: var(--bg-dark);
+    --bd: var(--bd-dark);
+    --bda: var(--bda-dark);
+    --bt: var(--bt-dark);
+    --bt-bg: var(--bt-bg-dark);
+    --bt-bd: var(--bt-bd-dark);
+    --bt-primary-bg: var(--bt-primary-bg-dark);
+    --bt-primary-fg: var(--bt-primary-fg-dark);
+    --bt-primary-hover: var(--bt-primary-hover-dark);
+    --badge-bg: var(--badge-bg-dark);
+    --border-gradient: conic-gradient(
+      from -45deg var(--in-oklab),
+      #7f8f66,
+      #65add4,
+      #8776d4,
+      #cf6c96,
+      #e58964,
+      #d6b656,
+      #c2c85d,
+      #7f8f66
+    );
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+    --shadow-focus: 0 8px 26px rgba(0, 0, 0, 0.58);
+    --bt-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --fg: light-dark(var(--fg-light), var(--fg-dark));
+    --fg-muted: light-dark(var(--fg-muted-light), var(--fg-muted-dark));
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --bd: light-dark(var(--bd-light), var(--bd-dark));
+    --bda: light-dark(var(--bda-light), var(--bda-dark));
+    --bt: light-dark(var(--bt-light), var(--bt-dark));
+    --bt-bg: light-dark(var(--bt-bg-light), var(--bt-bg-dark));
+    --bt-bd: light-dark(var(--bt-bd-light), var(--bt-bd-dark));
+    --bt-primary-bg: light-dark(var(--bt-primary-bg-light), var(--bt-primary-bg-dark));
+    --bt-primary-fg: light-dark(var(--bt-primary-fg-light), var(--bt-primary-fg-dark));
+    --bt-primary-hover: light-dark(var(--bt-primary-hover-light), var(--bt-primary-hover-dark));
+    --badge-bg: light-dark(var(--badge-bg-light), var(--badge-bg-dark));
+  }
+}
+
 body {
   margin: 0;
   overflow: hidden;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
   font-size: 13px;
   background-color: transparent;
-  padding: 8px 8px 6px 4px;
+  padding: 8px 8px 10px 8px;
   height: fit-content;
 }
 
 input[type=button] {
   color: var(--fg);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 999px;
-  padding: 4px 8px;
-  font-size: 11px;
+  border: 1px solid var(--bt-bd);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 11.5px;
   font-family: inherit;
   font-weight: 500;
   line-height: 1.2;
+  white-space: nowrap;
   outline: none;
   cursor: pointer;
-  background-color: #fff;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+  background-color: var(--bt-bg);
+  box-shadow: var(--bt-shadow);
   transition: background-color 120ms ease, transform 80ms ease, box-shadow 120ms ease;
 }
 input[type=button]:hover {
@@ -37,8 +142,7 @@ input[type=button]:hover {
 input[type=button]:active {
   transform: scale(0.96);
 }
-input[type=button]:focus-visible,
-input[type=button]:focus {
+input[type=button]:focus-visible {
   border-color: transparent;
   box-shadow: 0 0 0 2px var(--bda);
   z-index: 2;
@@ -46,43 +150,121 @@ input[type=button]:focus {
 input[type=button][data-default=true] {
   font-weight: 600;
 }
+
+.ppblocker-actions input[type=button][data-default=true],
+.ppblocker-div:not(:has([data-default=true])) .ppblocker-actions input[type=button][data-cmd="popup-accepted"] {
+  background-color: var(--bt-primary-bg);
+  color: var(--bt-primary-fg);
+  border-color: transparent;
+  font-weight: 600;
+}
+.ppblocker-actions input[type=button][data-default=true]:hover,
+.ppblocker-div:not(:has([data-default=true])) .ppblocker-actions input[type=button][data-cmd="popup-accepted"]:hover {
+  background-color: var(--bt-primary-hover);
+}
+
 #container {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 .ppblocker-div {
   position: relative;
   text-shadow: none;
   box-sizing: border-box;
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
-  background-color: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  corner-shape: squircle;
+  box-shadow: var(--shadow);
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--border-gradient) border-box;
   color: var(--fg);
-  padding: 8px 10px;
+  padding: 12px 12px;
   display: grid;
   grid-template-columns: 1fr;
-  grid-gap: 8px;
+  grid-gap: 4px;
   outline: none;
 }
-.ppblocker-div:focus-within {
-  border-color: var(--bda);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--bda);
+.ppblocker-div:is(:focus-visible, :has(:focus-visible)) {
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(var(--bda), var(--bda)) border-box;
+  box-shadow: var(--shadow-focus), 0 0 0 1px var(--bda);
 }
-.ppblocker-div > div {
-  display: grid;
-  grid-template-columns: 1fr min-content;
+
+.ppblocker-header {
+  display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
-.ppblocker-div > div > div {
+.ppblocker-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.ppblocker-host {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.ppblocker-host:empty {
+  display: none;
+}
+
+input[type=button][data-cmd="popup-close"] {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--fg-muted);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+input[type=button][data-cmd="popup-close"]:hover {
+  background-color: var(--bt-bg);
+  color: var(--fg);
+}
+
+.ppblocker-actions {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ppblocker-actions > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
   gap: 4px;
+  margin-inline-start: auto;
 }
-.ppblocker-div > div > input[type=button]:first-of-type {
-  justify-self: start;
+.ppblocker-actions > input[type=button]:first-of-type {
+  flex-shrink: 0;
 }
+
 .ppblocker-div > p {
   white-space: nowrap;
   overflow: hidden;
@@ -97,7 +279,7 @@ input[type=button][data-default=true] {
   right: -7px;
   border: solid 2px var(--bg);
   border-radius: 999px;
-  background-color: #fc0d1b;
+  background-color: var(--badge-bg);
   color: #fff;
   min-width: 18px;
   height: 18px;
@@ -113,9 +295,8 @@ input[type=button][data-default=true] {
 .ppblocker-div[data-badge="1"]::before {
   display: none;
 }
-.ppblocker-div:not([data-page=true]) > div {
-  grid-template-columns: min-content;
-  justify-content: end;
+.ppblocker-div:not([data-page=true]) > .ppblocker-actions {
+  justify-content: flex-end;
 }
 .ppblocker-div:not([data-page=true]) [data-cmd="white-list"],
 .ppblocker-div:not([data-page=true]) [data-cmd="popup-redirect"],
@@ -125,8 +306,8 @@ input[type=button][data-default=true] {
 
 .ppblocker-wot {
   position: absolute;
-  top: 6px;
-  right: 25px;
+  top: 10px;
+  right: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -138,8 +319,44 @@ input[type=button][data-default=true] {
   text-overflow: ellipsis;
   overflow: hidden;
   text-decoration: none;
-  color: inherit;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.3;
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --fg: CanvasText;
+    --fg-muted: GrayText;
+    --bg: Canvas;
+    --bd: CanvasText;
+    --bda: Highlight;
+    --bt: Highlight;
+    --bt-bg: ButtonFace;
+    --bt-bd: ButtonBorder;
+    --bt-primary-bg: Highlight;
+    --bt-primary-fg: HighlightText;
+    --bt-primary-hover: Highlight;
+    --badge-bg: Highlight;
+  }
+  .ppblocker-div {
+    border-color: var(--bd);
+    background: var(--bg);
+  }
+  input[type=button] {
+    color: ButtonText;
+    border-color: ButtonBorder;
+  }
+  input[type=button]:hover {
+    color: HighlightText;
+  }
+  input[type=button]:focus-visible,
+  input[type=button]:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+  .ppblocker-div::before {
+    color: HighlightText;
+  }
 }
