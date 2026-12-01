@@ -1,23 +1,28 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <link rel="stylesheet" href="index.css">
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="responsive-embedded-sizing" content="allow-origins=*">
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
   <template id="entry">
     <div class="ppblocker-div" data-badge=1 data-page=true tabindex="-1">
+      <div class="ppblocker-header">
+        <span class="ppblocker-title" data-i18n="ui_msg" data-i18n-value="textContent">Popup is requested for</span>
+        <span class="ppblocker-host" data-id="host"></span>
+        <input type="button" value="✕" title="Close this notification" aria-label="Close this notification" data-cmd="popup-close">
+      </div>
       <a data-id="info"></a>
-      <div>
+      <div class="ppblocker-actions">
         <input type="button" value="trust" data-i18n="ui_button_trust" data-cmd="white-list" accesskey="t">
         <div>
           <input type="button" class="sgyp" value="deny" data-i18n="ui_button_deny" data-cmd="popup-denied" accesskey="d">
           <input type="button" class="sgyp" value="background" data-i18n="ui_button_background" data-cmd="open-tab" accesskey="b">
           <input type="button" class="sgyp" value="redirect" data-i18n="ui_button_redirect" data-cmd="popup-redirect" accesskey="r">
           <input type="button" class="sgyp" value="allow" data-i18n="ui_button_allow" data-cmd="popup-accepted" accesskey="a">
-          <input type="button" value="close" title="Close this notification" data-cmd="popup-close">
         </div>
       </div>
     </div>
