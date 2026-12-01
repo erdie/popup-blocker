@@ -37,7 +37,7 @@ const config = {
   'faqs': true,
   'last-update': 0,
   'scope': ['*://*/*'],
-  'width': 420 // popup width in px
+  'width': 460 // popup width in px
 };
 
 {
