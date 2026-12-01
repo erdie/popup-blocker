@@ -1,6 +1,8 @@
-## ![img](https://raw.githubusercontent.com/schomery/popup-blocker/fe2d5bc0a03a69411520ce79c79f57c8195be077/v3/data/icons/32.png) Popup Blocker (strict)
+## ![img](https://raw.githubusercontent.com/schomery/popup-blocker/fe2d5bc0a03a69411520ce79c79f57c8195be077/v3/data/icons/32.png) Modern Popup Blocker
 
-The "Popup Blocker (strict)" is a lightweight browser extension designed to prevent the opening of popup windows on websites. Unlike other popup blockers, this extension doesn't wait to block popups after they appear; instead, it intercepts and blocks them as soon as they are requested. This extension puts a halt to all requests for new windows, requiring your input to either permit or deny each request. Multiple distinct requests are presented in a list, and if a website makes repeated requests to a specific URL, a badge number will display, indicating the total number of requests for that particular web address.
+**Modern Popup Blocker** is a fork of [schomery/popup-blocker](https://github.com/schomery/popup-blocker) ("Popup Blocker (strict)") featuring an updated UI with dark mode support for the popup, options page, and notification toast.
+
+It is a lightweight browser extension designed to prevent the opening of popup windows on websites. Unlike other popup blockers, this extension doesn't wait to block popups after they appear; instead, it intercepts and blocks them as soon as they are requested. This extension puts a halt to all requests for new windows, requiring your input to either permit or deny each request. Multiple distinct requests are presented in a list, and if a website makes repeated requests to a specific URL, a badge number will display, indicating the total number of requests for that particular web address.
 
 ### Preview
 
@@ -46,20 +48,13 @@ Install the latest version from your browser official store:
 
 ### Make a Donation
 
-If this project help you, you can give the developer a cup of coffee :)
+If this project helps you, please consider donating to the original creator at [schomery/popup-blocker](https://github.com/schomery/popup-blocker) :)
 
-* PayPal
-
-[![Donate](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=inbasic%2ecorp%40gmail%2ecom&lc=CA&item_name=support%20extension%20development&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donate_LG%2egif%3aNonHosted)
-
-* Bitcoin Address:
-
-bc1qh7juzrxrawpr65elm4qs285m5rdhnhgsn7h2jf
 
 ### Help with Translation
 
-You can now translate Popup Blocker (strict) into your language; https://explore.transifex.com/github-7/popup-blocker-strict/
+You can help translate the upstream Popup Blocker (strict) into your language; https://explore.transifex.com/github-7/popup-blocker-strict/
 
 ### License
 
-Popup Blocker (strict) is an open-source project released under [MPL-2.0](https://github.com/schomery/popup-blocker/blob/master/LICENSE)
+Modern Popup Blocker is an open-source project released under [MPL-2.0](LICENSE) (forked from [schomery/popup-blocker](https://github.com/schomery/popup-blocker/blob/master/LICENSE)).
